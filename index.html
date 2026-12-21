@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>Shubham Raj Heerekar</title>
+<meta name="claude:search" content="A personal portfolio site for a security and product support analyst. It shows three small Python and SQL projects with their results drawn as charts, then work history, skills, certifications and contact links. Navy background with a large colour-coded grid of sign-in attempts. Also known as a CV website or developer portfolio.">
+<meta name="description" content="Shubham Raj Heerekar, security and product support analyst in Hatfield, UK. Projects, experience and contact details.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;600&family=Red+Hat+Mono&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--deep:#070d24;--ink:#f3f5ff;--soft:#b9c2e6;--blue:#3b4fd8;--teal:#4fc1c6;--sun:#f7e463;--hot:#e8452c;--line:#2a3666}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,56px);font-weight:800}h2{font-size:clamp(30px,4vw,42px);font-weight:800}h3{font-size:22px;font-weight:800}
+p{margin:0;max-width:64ch}a{color:var(--sun);text-underline-offset:4px}a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.soft{color:var(--soft)}small{font-size:14px;color:var(--soft)}
+pre{overflow-x:auto;background:var(--deep);padding:18px;margin:12px 0 0;font:14px/1.5 "Red Hat Mono",ui-monospace,monospace}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;margin-bottom:clamp(28px,5vw,56px)}nav a{color:var(--ink);text-decoration:none;line-height:44px}nav a:hover{text-decoration:underline}
+.lead{font-size:clamp(18px,2.2vw,22px);margin-top:16px}
+.map{display:grid;grid-template-columns:auto repeat(12,minmax(0,1fr));gap:4px;margin-top:clamp(28px,4vw,48px)}
+.map b{font:400 14px/1.2 "Red Hat Mono",ui-monospace,monospace;align-self:center;padding-right:10px}
+.map i{height:clamp(40px,7vw,76px);background:#16214d;display:grid;place-items:center;font:800 clamp(14px,2.4vw,26px) "Red Hat Display",sans-serif;color:var(--deep)}
+.map span{font-size:13px;color:var(--soft);text-align:center}
+.map .ok{background:var(--blue);color:#fff}.map .w{background:var(--teal)}.map .s{background:var(--sun)}.map .h{background:var(--hot);color:#fff}
+.cap{margin-top:14px}
+@media(max-width:560px){.map b{font-size:0;padding:0}.map b::after{content:attr(data-s);font-size:13px;padding-right:6px}.map{gap:2px}}
+</style>
+<header class="band"><div class="in">
+<nav aria-label="Main"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<h1>Shubham Raj Heerekar</h1>
+<p class="lead">I'm a security and product support analyst in Hatfield. I've triaged alerts in a SOC and spent two years helping people use a SaaS product. I'm looking for a role in either, anywhere in the UK.</p>
+<div class="map" id="map" role="img" aria-label="Sign-in attempts by address and hour. 203.0.113.45 failed 12 times at 2am. 198.51.100.7 failed 6 times at 3am. 203.0.113.99 failed 8 times at 4am and then got in. 192.0.2.10 signed in normally from 8am."></div>
+<p class="cap soft">A sample server log, sorted by my <a href="#login-watch">login-watch</a> script. Each number is failed sign-ins in that hour. The red one is the problem: eight failures, then a success. <small>Sample data.</small></p>
+</div></header>
+
+<style>
+#projects{background:var(--deep)}.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px clamp(24px,5vw,72px);padding-block:clamp(28px,4vw,52px);border-top:1px solid var(--line)}
+#projects h2{margin-bottom:28px}.proj p{margin-top:12px}.proj details{grid-column:1/-1}.proj .code{display:none}
+summary{cursor:pointer;line-height:44px;color:var(--sun)}
+.bars{display:grid;gap:10px;align-content:center}.bars div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.4em;gap:12px;align-items:center;font-size:15px;line-height:1.25}
+.bars u{display:block;height:26px;background:var(--blue)}.bars strong{font:800 18px "Red Hat Display",sans-serif;text-align:right}
+.big{font:800 clamp(48px,8vw,84px)/1 "Red Hat Display",sans-serif;color:var(--sun)}
+@media(max-width:700px){.proj{grid-template-columns:minmax(0,1fr)}.bars div{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 2.8em;gap:8px}}
+</style>
+<section class="band" id="projects"><div class="in"><h2>Projects</h2>
+
+<article class="proj" id="login-watch"><div><h3>login-watch</h3>
+<p>Reads a Linux SSH log and flags brute force and password spraying. If the same address then signs in successfully, that alert goes to the top.</p>
+<p class="soft">Python, standard library only. Six tests.</p><p class="code"></p></div>
+<div class="bars"><p class="big" style="margin:0">34 to 3</p><p style="margin:0">The sample log has 34 sign-in events. The script turns them into three alerts, with one marked high.</p></div>
+<details><summary>See how it finds a burst of failures</summary><pre>def busiest_window(events, window):
+    """Return the largest group of events that fits inside one time window."""
+    best, start = [], 0
+    for end in range(len(events)):
+        while events[end]["time"] - events[start]["time"] &gt; window:
+            start += 1
+        if end - start + 1 &gt; len(best):
+            best = events[start:end + 1]
+    return best</pre></details></article>
+
+<article class="proj" id="vuln-queue"><div><h3>vuln-queue</h3>
+<p>Ranks vulnerability scan findings by what to fix first. It weighs severity with the chance of attack, how exposed the machine is and how much the business needs it.</p>
+<p class="soft">Python, standard library only. Four tests. The weights are my own starting point and easy to change.</p><p class="code"></p></div>
+<div class="bars" id="vb"></div>
+<details><summary>See how the score works</summary><pre>def score(row):
+    """0-100. Severity and likelihood set the base; the asset scales it."""
+    severity = float(row["cvss"]) / 10
+    likelihood = 1.0 if row["known_exploited"].lower() == "yes" else float(row["epss"])
+    base = 0.5 * severity + 0.5 * likelihood
+    asset = (EXPOSURE[row["exposure"]] + CRITICALITY[row["criticality"]]) / 2
+    return round(100 * base * asset, 1)</pre></details></article>
+
+<article class="proj" id="ticket-trends"><div><h3>ticket-trends</h3>
+<p>Answers three questions from a support ticket export: what people keep asking about, what an escalation costs in time, and which open tickets are oldest.</p>
+<p class="soft">SQL and Python with SQLite. Three tests. The tickets are made up, and none come from an employer.</p><p class="code"></p></div>
+<div class="bars" id="tb"></div>
+<details><summary>See the escalation query</summary><pre>SELECT CASE escalated WHEN 1 THEN 'escalated' ELSE 'not escalated' END AS route,
+       COUNT(*) AS closed_tickets,
+       ROUND(AVG((julianday(closed) - julianday(opened)) * 24), 1) AS avg_hours
+FROM tickets
+WHERE closed IS NOT NULL
+GROUP BY escalated
+ORDER BY escalated;</pre></details></article>
+
+<article class="proj" id="dissertation"><div><h3>Card fraud detection</h3><p class="soft">MSc dissertation, University of Hertfordshire, July 2022</p></div>
+<p style="margin:0">A Django and MySQL web app that checks card transactions before they complete. It uses a Hidden Markov Model with behaviour and location analysis to spot unusual spending, asks for re-verification above a set amount, and alerts the account owner.</p></article>
+</div></section>
+
+<style>
+#experience{background:#2f41bd}#experience .soft{color:#e3e7ff}
+.job{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:6px 40px;padding-block:24px;border-top:1px solid #6b7bea}#experience h2{margin-bottom:24px}
+.job p+p{margin-top:8px}@media(max-width:700px){.job{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="experience"><div class="in"><h2>Experience</h2>
+<div class="job"><p class="soft">Nov 2025 to now<br>St. Albans</p><div><h3>Customer Service Assistant, Morrisons</h3><p style="margin-top:8px">I help customers with questions and transactions in a busy store.</p></div></div>
+<div class="job"><p class="soft">Nov 2023 to Nov 2025<br>Hatfield, contract</p><div><h3>Product Support Analyst, Ping Services</h3><p style="margin-top:8px">I was the link between customers and the product and engineering teams on a PropTech SaaS platform. I brought more than 25 residential communities onto it, including their data migration.</p><p>My help articles cut repeat enquiries by 25%, and a simpler escalation route took 8 hours off resolution time.</p></div></div>
+<div class="job"><p class="soft">Dec 2023 to Oct 2025<br>London, contract</p><div><h3>Field Operations Engineer, Apudos</h3><p style="margin-top:8px">I fixed hardware, software and network faults on site and remotely, and coordinated installations and upgrades.</p></div></div>
+<div class="job"><p class="soft">Jun 2018 to Jan 2020<br>Hyderabad</p><div><h3>Cyber Security Analyst, Epiq</h3><p style="margin-top:8px">I triaged SIEM and Defender for Endpoint alerts, supported incident response, and ran Nessus and Qualys scans with IT teams. I also supported ISO 27001, NIST CSF and CIS audits.</p></div></div>
+</div></section>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:32px 48px;margin-top:28px}.sk p{margin-top:8px}
+#contact{background:var(--sun);color:#0b1433}#contact a{color:#0b1433;font-weight:600;overflow-wrap:anywhere}#contact .go{display:flex;flex-wrap:wrap;gap:8px 40px;margin-top:20px;font-size:clamp(18px,2.4vw,24px)}#contact .go a{line-height:44px}
+</style>
+<section class="band" id="skills"><div class="in"><h2>Skills and training</h2><div class="sk">
+<div><h3>Security</h3><p>SIEM monitoring, incident response, log analysis, vulnerability management, Nessus, Qualys, OpenVAS, Wireshark, Nmap</p></div>
+<div><h3>Systems and access</h3><p>Active Directory, Entra ID, Intune, Windows Server, access permissions and least privilege</p></div>
+<div><h3>Support and product</h3><p>ServiceNow, Jira, Confluence, customer onboarding, user acceptance testing, data migration</p></div>
+<div><h3>Code and data</h3><p>Python, SQL, Bash, Excel</p></div>
+<div><h3>Certifications</h3><p>CompTIA Security+, CompTIA CySA+, CompTIA CSAP</p></div>
+<div><h3>Education</h3><p>MSc Cyber Security, University of Hertfordshire<br>BE Computer Science, Vignana Bharathi Institute of Technology, Hyderabad</p></div>
+</div></div></section>
+
+<footer class="band" id="contact"><div class="in"><h2>Hiring for a role like this?</h2><p style="margin-top:12px">Email is the quickest way to reach me. I can start two weeks after an offer.</p>
+<div class="go"><a href="mailto:96srhc@gmail.com">96srhc@gmail.com</a><a href="https://www.linkedin.com/in/shc96">linkedin.com/in/shc96</a><a id="gh" hidden></a></div></div></footer>
+
+<script>{
+// The GitHub links are built from this username.
+const GITHUB = "shubhamheerekar";
+const $ = id => document.getElementById(id);
+const grid = {"203.0.113.45": {2: [12, "s"]}, "198.51.100.7": {3: [6, "w"]}, "203.0.113.99": {4: [8, "h"]},
+  "192.0.2.10": {8: ["", "ok"], 9: [1, "ok"], 10: ["", "ok"], 11: ["", "ok"], 12: ["", "ok"], 13: ["", "ok"]}};
+const hours = [...Array(12)].map((_, i) => i + 2);
+$("map").innerHTML = Object.entries(grid).map(([ip, c]) => `<b data-s=".${ip.split(".").pop()}">${ip}</b>` +
+  hours.map(h => c[h] ? `<i class="${c[h][1]}">${c[h][0]}</i>` : "<i></i>").join("")).join("") +
+  "<b data-s=''></b>" + hours.map(h => `<span>${h % 2 ? "" : h < 12 ? h + "am" : "12pm"}</span>`).join("");
+const bars = (id, rows, max, note) => $(id).innerHTML = rows.map(([n, v, c]) =>
+  `<div><span>${n}</span><span><u style="width:${100 * v / max}%;background:var(--${c})"></u></span><strong>${v}</strong></div>`).join("") + `<small>${note}</small>`;
+bars("vb", [["VPN gateway, CVSS 8.8", 94, "hot"], ["Mail server, CVSS 6.5", 70.1, "hot"], ["Web framework, CVSS 7.5", 58.5, "sun"], ["Isolated lab tool, CVSS 9.8", 18, "blue"]], 100,
+  "Score out of 100. The highest CVSS here comes last, because that machine is isolated. Sample findings.");
+bars("tb", [["Not escalated", 11.8, "teal"], ["Escalated", 52.1, "hot"]], 60, "Average hours to close a ticket. Sample tickets.");
+if (GITHUB) {
+  const link = (a, repo) => { a.href = `https://github.com/${GITHUB}${repo}`; };
+  link($("gh"), ""); $("gh").textContent = `github.com/${GITHUB}`; $("gh").hidden = false;
+  document.querySelectorAll(".proj .code").forEach(p => {
+    const a = document.createElement("a"), name = p.closest("article").id;
+    link(a, "/" + name); a.textContent = `Code for ${name} on GitHub`; p.append(a); p.style.display = "block";
+  });
+}
+}</script></body></html>

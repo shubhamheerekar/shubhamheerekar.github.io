@@ -1,6 +1,9 @@
 // Click transitions, the 3D attack model and card tilt. Plain canvas, no libraries.
 (() => {
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// With Reduce Motion on, visitors get a calm version: drawings appear in place, with no spinning or zooming.
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let still = reduce;
+try { if (localStorage.motion === 'full') still = false; } catch {}
 const $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
 const ease = t => t < 0 ? 0 : t > 1 ? 1 : 1 - (1 - t) ** 3;
 const GO = '#3ddc84', BAD = '#ff8374', SOFT = '#a3b8ac', MONO = '14px "JetBrains Mono",monospace';
@@ -47,9 +50,9 @@ function fly(name, label, done) {
   if (busy) return; busy = true;
   const o = document.createElement('div'); o.className = 'fly'; o.setAttribute('aria-hidden', 'true');
   o.innerHTML = '<canvas></canvas><p></p>'; document.body.append(o);
-  const c = o.firstChild, say = o.lastChild, lines = ICON[name], pts = [], MS = 1150, t0 = performance.now();
+  const c = o.firstChild, say = o.lastChild, lines = ICON[name], pts = [], calm = still, MS = calm ? 900 : 1150, t0 = performance.now();
   say.textContent = '$ open ' + label; decode(say);
-  for (const l of lines) for (let i = 1; i < l.length; i++) {
+  if (!calm) for (const l of lines) for (let i = 1; i < l.length; i++) {
     const [a, b] = [l[i - 1], l[i]], n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / .07));
     for (let j = 0; j < n; j++) for (const z of [-.22, .22]) {
       const q = Math.random() * 2 * P, r = 2 + Math.random() * 4;
@@ -62,15 +65,15 @@ function fly(name, label, done) {
   (function frame(now) {
     if (!o.isConnected) return;
     const t = Math.min(1, (now - t0) / MS), [g, w, h] = fit(c), out = Math.max(0, (t - .78) / .22);
-    const yaw = -2 + 1.75 * ease(t / .8), s = Math.min(w, h) * .24 * (1 + out * out * 9), at = p => project(p, yaw, .28, s, w, h);
+    const yaw = calm ? -.35 : -2 + 1.75 * ease(t / .8), s = Math.min(w, h) * .24 * (calm ? 1 : 1 + out * out * 9), at = p => project(p, yaw, .28, s, w, h);
     g.globalAlpha = 1 - out; g.fillStyle = GO;
     for (const [end, start, wait] of pts) {
       const m = ease((t - wait) / .5), [x, y, k] = at(end.map((v, i) => start[i] + (v - start[i]) * m)), r = Math.min(7, 3 * k);
       if (k > 0) g.fillRect(x - r / 2, y - r / 2, r, r);
     }
-    g.globalAlpha = Math.max(0, Math.min(1, (t - .45) / .2)) * (1 - out); g.strokeStyle = GO; g.lineWidth = 2; g.beginPath();
-    for (const l of lines) for (const z of [-.22, .22]) l.forEach((p, i) => { const [x, y] = at([...p, z]); i ? g.lineTo(x, y) : g.moveTo(x, y); });
-    for (const l of lines) if (l.length < 12) for (const p of l) { g.moveTo(...at([...p, -.22]).slice(0, 2)); g.lineTo(...at([...p, .22]).slice(0, 2)); }
+    g.globalAlpha = (calm ? 1 : Math.max(0, Math.min(1, (t - .45) / .2))) * (1 - out); g.strokeStyle = GO; g.lineWidth = 2; g.beginPath();
+    for (const l of lines) for (const z of [-.22, .22]) l.slice(0, calm ? Math.ceil(l.length * ease(t / .6)) : l.length).forEach((p, i) => { const [x, y] = at([...p, z]); i ? g.lineTo(x, y) : g.moveTo(x, y); });
+    if (!calm || t > .5) for (const l of lines) if (l.length < 12) for (const p of l) { g.moveTo(...at([...p, -.22]).slice(0, 2)); g.lineTo(...at([...p, .22]).slice(0, 2)); }
     g.stroke(); say.style.opacity = 1 - out;
     if (t < 1) requestAnimationFrame(frame); else end();
   })(t0);
@@ -80,7 +83,7 @@ addEventListener('pageshow', e => { if (e.persisted) clear(); });
 
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href]');
-  if (!a || still || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.target) return;
+  if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.target) return;
   const u = new URL(a.href);
   if (u.origin !== location.origin || !u.protocol.startsWith('http')) return;
   const file = p => p.split('/').pop() || 'index.html', id = u.hash.slice(1), f = file(u.pathname);
@@ -116,10 +119,10 @@ if (map) {
     ['Sessions ended, password reset, and the rule, app and device removed. Every route is closed.', .3]
   ];
   const btns = all('.steps3 button:not(#play)'), text = $('#mapsay');
-  let step = 0, t0 = -1e4, yaw = STEPS[0][1], pitch = .25, from = yaw, to = yaw, playing = 0, raf = 0, drag = null;
+  let step = 0, t0 = -1e4, yaw = still ? .3 : STEPS[0][1], pitch = .25, from = yaw, to = yaw, playing = 0, raf = 0, drag = null;
   const draw = now => {
     raf = 0;
-    const [g, w, h] = fit(map), t = still ? 1 : Math.min(1, (now - t0) / 1300), s = Math.min(w / 6.2, h / 3.7), wide = Math.max(1, Math.min(1.35, w / h / 1.6));
+    const [g, w, h] = fit(map), t = Math.max(0, Math.min(1, (now - t0) / 1300)), s = Math.min(w / 6.2, h / 3.7), wide = Math.max(1, Math.min(1.35, w / h / 1.6));
     if (!drag && from !== to) { yaw = from + (to - from) * ease(t); if (t >= 1) from = to; }
     const at = p => project([p[0] * wide, p[1], p[2]], yaw, pitch, s, w, h, 11), shut = step === 4;
     const line = (a, b, k, col, thick = 1.5) => {
@@ -145,14 +148,21 @@ if (map) {
     if (t < 1) paint();
   };
   const paint = () => { if (!raf) raf = requestAnimationFrame(draw); };
-  const go = n => { step = n; t0 = performance.now(); from = yaw; to = STEPS[n][1]; text.textContent = STEPS[n][0]; btns.forEach((b, i) => b.setAttribute('aria-pressed', i === n)); paint(); };
+  const go = n => { step = n; t0 = performance.now(); from = yaw; to = still ? yaw : STEPS[n][1]; text.textContent = STEPS[n][0]; btns.forEach((b, i) => b.setAttribute('aria-pressed', i === n)); paint(); };
   const stop = () => { clearInterval(playing); playing = 0; $('#play').textContent = 'Play the attack'; };
   btns.forEach((b, i) => b.onclick = () => { stop(); go(i); });
-  $('#play').onclick = () => { if (playing) return stop(); go(0); $('#play').textContent = 'Stop'; playing = setInterval(() => { go(step + 1); if (step === 4) stop(); }, 3200); };
+  $('#play').onclick = () => { if (playing) return stop(); map.scrollIntoView({ block: 'nearest' }); go(0); $('#play').textContent = 'Stop'; playing = setInterval(() => { go(step + 1); if (step === 4) stop(); }, 3200); };
   map.onpointerdown = e => { drag = [e.clientX, e.clientY, yaw, pitch]; from = to; map.setPointerCapture(e.pointerId); };
   map.onpointermove = e => { if (!drag) return; yaw = drag[2] + (e.clientX - drag[0]) / 140; pitch = Math.max(-.7, Math.min(1, drag[3] + (e.clientY - drag[1]) / 200)); paint(); };
   map.onpointerup = map.onpointercancel = () => { drag = null; from = to = yaw; };
   map.onkeydown = e => { const d = { ArrowLeft: [-.15, 0], ArrowRight: [.15, 0], ArrowUp: [0, -.1], ArrowDown: [0, .1] }[e.key]; if (!d) return; e.preventDefault(); from = to = yaw += d[0]; pitch = Math.max(-.7, Math.min(1, pitch + d[1])); paint(); };
+  if (reduce) {
+    const p = document.createElement('p'), b = document.createElement('button');
+    const name = () => { p.firstChild.data = still ? 'Your device has Reduce Motion on, so animations are calm. ' : 'Full 3D animation is on. '; b.textContent = still ? 'Turn on full 3D' : 'Go back to calm'; };
+    b.type = 'button'; b.id = 'motion'; b.style.cssText = 'display:block;margin-top:10px;min-height:44px;padding:0 14px;border:1px solid var(--go);background:none;color:var(--go);font:14px var(--mono);cursor:pointer';
+    b.onclick = () => { still = !still; try { localStorage.motion = still ? 'calm' : 'full'; } catch {} name(); stop(); go(0); };
+    p.append('', b); name(); map.parentNode.before(p);
+  }
   new ResizeObserver(paint).observe(map);
   new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); go(0); } }, { threshold: .5 }).observe(map);
 }

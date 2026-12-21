@@ -4,7 +4,7 @@
 <meta name="description" content="Shubham Raj Heerekar, security and product support analyst. Case studies, code, and a log puzzle to try.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
-<link rel="stylesheet" href="style.css"><style>
+<link rel="stylesheet" href="style.css"><script src="fx.js" defer></script><style>
 .lead{font-size:20px;line-height:1.5}.log button{display:grid;grid-template-columns:4em 6em 2.5em minmax(0,1fr) 3em;gap:8px;width:100%;min-height:40px;align-items:center;padding:0 18px;border:0;border-left:4px solid transparent;background:none;color:var(--ink);font:14px var(--mono);text-align:left;cursor:pointer}
 .log button:hover{background:var(--line)}.log button:focus-visible{outline:2px solid var(--warn);outline-offset:-2px}.log button[aria-pressed=true]{border-color:var(--go);background:var(--line)}
 .term .say{font:16px/1.55 "IBM Plex Sans",sans-serif;color:var(--ink);border:0;border-top:1px solid var(--line);min-height:124px;padding:14px 18px}
@@ -28,6 +28,12 @@
 <button type="button" aria-pressed="false" data-k="n"><span>09:02</span><span>m.hale</span><span>GB</span><span>browser</span><span class="go">ok</span></button>
 <button type="button" aria-pressed="false" data-k="n"><span>09:06</span><span>d.shah</span><span>GB</span><span>browser</span><span class="go">ok</span></button>
 <p class="say" id="say" aria-live="polite">Eight sign-ins from one morning, and one break-in. Click the line you suspect.</p></div></div>
+
+<h2 id="attack">The same attack, in 3D</h2>
+<p>This is my account compromise case. Drag to turn it, or step through what happened.</p>
+<div class="map"><canvas id="map" tabindex="0" role="img" aria-label="3D model of the attack: two attacker addresses, nine accounts, and three things left behind on m.hale. The steps are described in the text below. Arrow keys turn it."></canvas>
+<div class="steps3"><button type="button" id="play">Play the attack</button><button type="button">02:10 Spray</button><button type="button">02:15 Break-in</button><button type="button">02:24 Second address</button><button type="button">02:31 Ways back</button><button type="button">Response</button></div>
+<p id="mapsay" aria-live="polite">One address tries nine accounts, once each. Eight fail.</p></div>
 
 <h2 id="cases">Case studies</h2>
 <p>Three practice investigations, written up as reports. The companies and data are made up. The checks are real, and you can run them yourself.</p>
@@ -63,7 +69,7 @@
 <li>Ran Nessus and Qualys scans on repeat, and worked out the fix order with IT by risk.</li>
 <li>Kept access to least privilege, maintained risk registers, and supported ISO 27001, NIST CSF and CIS audits.</li></ul></div></div>
 <div class="job"><p class="soft">Nov 2023 to Nov 2025<br>Contract</p><div><h3>Product Support Analyst, Ping Services</h3><p>A PropTech platform for big landlords, where software meets smart locks and people who just want to get into their flat.</p>
-<ul><li>Brought 25+ residential communities onto the platform, over 50+ building launches.</li>
+<ul><li>Took 30+ buildings from setup to launch day on the platform.</li>
 <li>Moved 100+ sets of resident data. One shifted column can put a person in the wrong flat, so this is work for the careful.</li>
 <li>Wrote user scenarios and tested releases on Android and iOS phones and tablets. Caught 70+ bugs and faults, and logged them for the developers.</li>
 <li>Coordinated smart-lock rollouts, managed devices with Intune and ManageEngine, and set who could see what through roles and permissions.</li>

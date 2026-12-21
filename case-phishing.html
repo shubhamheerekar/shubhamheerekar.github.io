@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#08110d">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Fira+Code:wght@500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=5"><script src="fx.js?v=3" defer></script></head><body>
-<header class="top"><a class="me" href="index.html">shubham<i>@</i><span>portfolio</span></a><nav aria-label="Main"><a href="index.html#cases" aria-current="true">Case studies</a><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="index.html#contact">Contact</a></nav></header>
+<link rel="stylesheet" href="style.css?v=5"><link rel="stylesheet" href="icons.css"><script src="fx.js?v=3" defer></script></head><body>
+<header class="top"><a class="me" href="index.html">shubham<i>@</i><span>portfolio</span></a><nav aria-label="Main"><a class="ic i-case" href="index.html#cases" aria-current="true">Case studies</a><a class="ic i-code" href="index.html#projects">Projects</a><a class="ic i-work" href="index.html#experience">Experience</a><a class="ic i-mail" href="index.html#contact">Contact</a></nav></header>
 <main>
 <h1 style="margin-top:56px">Which reported emails can a script handle?</h1>
 <p>Phishing triage with an automated first pass.</p>
-<p class="note"><b>Practice case.</b> The emails are made up and every domain is a reserved example. The script and its output are real. <a href="https://github.com/shubhamheerekar/security-case-studies/tree/main/phishing-triage">See the emails and code</a>.</p>
+<p class="note"><b>Practice case.</b> The emails are made up and every domain is a reserved example. The script and its output are real. <a class="ic i-github" href="https://github.com/shubhamheerekar/security-case-studies/tree/main/phishing-triage">See the emails and code</a>.</p>
 <dl class="facts"><div><dt>Emails reported</dt><dd>3</dd></div><div><dt>Phishing</dt><dd><span class="bad">1 confirmed</span></dd></div><div><dt>Genuine</dt><dd><span class="go">1 closed</span></dd></div><div><dt>Needs a person</dt><dd><span class="warn">1 newsletter</span></dd></div></dl>
-<h2>Summary</h2>
+<h2 class="ic i-text">Summary</h2>
 <p>Three emails were reported by the same person. My script scored one at 11 and suggested quarantine, closed a real invoice at 0, and passed a newsletter to an analyst at 2.</p>
 <p>The script only suggests actions. The newsletter shows why: it failed every sender check and still looks harmless.</p>
-<h2>What the script checks, and why</h2>
+<h2 class="ic i-search">What the script checks, and why</h2>
 <div class="scroll"><table role="table" class="stack"><thead><tr role="row"><th role="columnheader">Check</th><th role="columnheader">Points</th><th role="columnheader">Why it matters</th></tr></thead><tbody>
 <tr role="row"><td role="cell" data-l="Check">Sender looks like a trusted domain</td><td role="cell" data-l="Points">4</td><td role="cell" data-l="Why it matters">A near copy of a supplier's name is rarely an accident</td></tr>
 <tr role="row"><td role="cell" data-l="Check">Link text and real address differ</td><td role="cell" data-l="Points">3</td><td role="cell" data-l="Why it matters">It hides where the click goes</td></tr>
@@ -24,7 +24,7 @@
 <tr role="row"><td role="cell" data-l="Check">Pressure or payment wording</td><td role="cell" data-l="Points">1</td><td role="cell" data-l="Why it matters">Common in phishing, and in ordinary business email</td></tr>
 </tbody></table></div>
 <p>At 6 or more it suggests quarantine. From 2 to 5 it asks for a person. The points are my own judgement and would need tuning on a real mailbox.</p>
-<h2>The three emails</h2>
+<h2 class="ic i-open">The three emails</h2>
 <section class="check"><h3>Email 1: Overdue invoice, action needed today</h3>
 <p><b>Why I ran it.</b> It asks for new bank details under time pressure, which is how invoice fraud usually works.</p>
 <pre>1-overdue-invoice.eml: score 11
@@ -44,24 +44,24 @@
   +1 sender not proven by DMARC
   +1 pressure or payment wording</pre>
 <p><b>What it told me.</b> <b class="warn">Probably a forwarded newsletter.</b> The sender, reply address and link all match, and it asks for nothing. Forwarding can break those checks. An analyst should confirm the person subscribed.</p></section>
-<h2>Indicators of compromise</h2>
+<h2 class="ic i-finger">Indicators of compromise</h2>
 <div class="scroll"><table role="table" class="stack"><thead><tr role="row"><th role="columnheader">Type</th><th role="columnheader">Value</th><th role="columnheader">Use it to</th></tr></thead><tbody>
 <tr role="row"><td role="cell" data-l="Type">Sender domain</td><td role="cell" data-l="Value"><code>paywe11.example</code></td><td role="cell" data-l="Use it to">Block, and search all mail for it</td></tr>
 <tr role="row"><td role="cell" data-l="Type">Reply address</td><td role="cell" data-l="Value"><code>payments.desk@mailbox.example</code></td><td role="cell" data-l="Use it to">Search sent mail for anyone who replied</td></tr>
 <tr role="row"><td role="cell" data-l="Type">Link</td><td role="cell" data-l="Value"><code>paywe11.example/login</code></td><td role="cell" data-l="Use it to">Search web logs for anyone who clicked</td></tr>
 <tr role="row"><td role="cell" data-l="Type">Subject</td><td role="cell" data-l="Value">Overdue invoice, action needed today</td><td role="cell" data-l="Use it to">Find other copies, but expect it to change</td></tr>
 </tbody></table></div>
-<h2>Response, in order</h2>
+<h2 class="ic i-list">Response, in order</h2>
 <ol class="steps"><li><b>Quarantine every copy.</b> Other people may have the same email and not have reported it.</li>
 <li><b>Find who clicked or replied.</b> This decides whether it is one bad email or a compromised account.</li>
 <li><b>Reset anyone who entered a password.</b> End their sessions too, then follow the <a href="case-account-compromise.html">account compromise steps</a>.</li>
 <li><b>Block the domain and the reply address.</b> This comes after the search, so blocking doesn't hide who was affected.</li>
 <li><b>Warn finance and the real supplier by phone.</b> They can watch for changed bank details and tell other customers.</li></ol>
-<h2>What should stay manual</h2>
+<h2 class="ic i-person">What should stay manual</h2>
 <ul><li><b>Quarantine and blocking.</b> A wrong block on a real supplier can stop invoices, so a person approves both.</li>
 <li><b>A genuine supplier whose account was stolen.</b> Their email would come from the right domain and could score 0. Only a phone call about changed bank details would catch it.</li>
 <li><b>Attachments.</b> The script doesn't open or scan them.</li></ul>
 </main>
-<footer id="contact"><h2>Get in touch</h2><p>Email is the quickest way to reach me.</p>
-<p class="links"><a href="mailto:96srhc@gmail.com">96srhc@gmail.com</a><a href="https://www.linkedin.com/in/shc96">LinkedIn</a><a href="https://github.com/shubhamheerekar/">GitHub</a></p></footer>
+<footer id="contact"><h2 class="ic i-send">Get in touch</h2><p>Email is the quickest way to reach me.</p>
+<p class="links"><a class="ic i-mail" href="mailto:96srhc@gmail.com">96srhc@gmail.com</a><a class="ic i-linkedin" href="https://www.linkedin.com/in/shc96">LinkedIn</a><a class="ic i-github" href="https://github.com/shubhamheerekar/">GitHub</a></p></footer>
 </body></html>

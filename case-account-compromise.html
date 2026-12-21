@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#08110d">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Fira+Code:wght@500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=5"><script src="fx.js?v=3" defer></script></head><body>
-<header class="top"><a class="me" href="index.html">shubham<i>@</i><span>portfolio</span></a><nav aria-label="Main"><a href="index.html#cases" aria-current="true">Case studies</a><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="index.html#contact">Contact</a></nav></header>
+<link rel="stylesheet" href="style.css?v=5"><link rel="stylesheet" href="icons.css"><script src="fx.js?v=3" defer></script></head><body>
+<header class="top"><a class="me" href="index.html">shubham<i>@</i><span>portfolio</span></a><nav aria-label="Main"><a class="ic i-case" href="index.html#cases" aria-current="true">Case studies</a><a class="ic i-code" href="index.html#projects">Projects</a><a class="ic i-work" href="index.html#experience">Experience</a><a class="ic i-mail" href="index.html#contact">Contact</a></nav></header>
 <main>
 <h1 style="margin-top:56px">One password, three ways back in</h1>
 <p>Investigation of a compromised finance account.</p>
-<p class="note"><b>Practice case.</b> The company, people and logs are made up. I wrote the sample logs, then ran every check below on them. <a href="https://github.com/shubhamheerekar/security-case-studies/tree/main/account-compromise">See the data and queries</a>.</p>
+<p class="note"><b>Practice case.</b> The company, people and logs are made up. I wrote the sample logs, then ran every check below on them. <a class="ic i-github" href="https://github.com/shubhamheerekar/security-case-studies/tree/main/account-compromise">See the data and queries</a>.</p>
 <dl class="facts"><div><dt>Verdict</dt><dd><span class="bad">Confirmed compromise</span></dd></div><div><dt>Account</dt><dd>m.hale, finance</dd></div><div><dt>Attacker active</dt><dd>02:15 to at least 02:47, 8 December</dd></div><div><dt>Other accounts entered</dt><dd>None seen</dd></div></dl>
-<h2>Summary</h2>
+<h2 class="ic i-text">Summary</h2>
 <p>An attacker tried nine accounts from one address and got into one. They used an older mail connection that never asks for MFA. Within 32 minutes they had hidden invoice emails, given an app access to the mailbox and added their own MFA device.</p>
 <p>The app and the MFA device are the urgent part. A password reset may not remove either one, so each has to be taken off separately.</p>
-<h2>How it started</h2>
+<h2 class="ic i-bolt">How it started</h2>
 <p>At 09:20, m.hale reported that a supplier's invoice email had vanished. That could be a mistake or a filter, so I began with the account's sign-ins.</p>
-<h2>What I checked</h2>
+<h2 class="ic i-search">What I checked</h2>
 <section class="check"><h3>Are these sign-ins normal for this person?</h3>
 <p><b>Why I ran it.</b> A foreign address proves little by itself, because people travel and use VPNs. I compared it with the account's own past week.</p>
 <div class="scroll"><table role="table" class="out stack"><thead><tr role="row"><th role="columnheader">ip</th><th role="columnheader">country</th><th role="columnheader">client</th><th role="columnheader">mfa</th><th role="columnheader">times</th><th role="columnheader">first_seen</th></tr></thead><tbody>
@@ -50,7 +50,7 @@
 <tr role="row"><td role="cell" data-l="time">2026-12-08 09:15</td><td role="cell" data-l="user">d.shah</td><td role="cell" data-l="ip">192.0.2.45</td><td role="cell" data-l="country"></td><td role="cell" data-l="client"></td><td role="cell" data-l="mfa"></td><td role="cell" data-l="result">change password</td></tr>
 </tbody></table></div>
 <p><b>What it told me.</b> Probably not. The spray failed, and the change came from a UK sign-in with MFA nine minutes earlier. I would still phone d.shah to confirm, because the logs hold no earlier history for them.</p></section>
-<h2>Timeline, 8 December</h2>
+<h2 class="ic i-clock">Timeline, 8 December</h2>
 <div class="scroll"><table class="time"><thead><tr><th>Time</th><th>What happened</th></tr></thead><tbody>
 <tr><td>02:10</td><td>Password spray begins from 198.51.100.24</td></tr>
 <tr><td>02:15</td><td><b class="bad">Sign-in to m.hale succeeds over IMAP, without MFA</b></td></tr>
@@ -60,7 +60,7 @@
 <tr><td>02:47</td><td>Attacker adds their own MFA device</td></tr>
 <tr><td>09:20</td><td>m.hale reports a missing email</td></tr>
 </tbody></table></div>
-<h2>Indicators of compromise</h2>
+<h2 class="ic i-finger">Indicators of compromise</h2>
 <div class="scroll"><table role="table" class="stack"><thead><tr role="row"><th role="columnheader">Type</th><th role="columnheader">Value</th><th role="columnheader">Use it to</th></tr></thead><tbody>
 <tr role="row"><td role="cell" data-l="Type">IP address</td><td role="cell" data-l="Value"><code>198.51.100.24</code></td><td role="cell" data-l="Use it to">Search all sign-ins, then block</td></tr>
 <tr role="row"><td role="cell" data-l="Type">IP address</td><td role="cell" data-l="Value"><code>203.0.113.80</code></td><td role="cell" data-l="Use it to">Search all sign-ins and account changes, then block</td></tr>
@@ -68,7 +68,7 @@
 <tr role="row"><td role="cell" data-l="Type">Inbox rule</td><td role="cell" data-l="Value"><code>invoice</code> to <code>RSS Feeds</code></td><td role="cell" data-l="Use it to">Search every mailbox for similar rules</td></tr>
 <tr role="row"><td role="cell" data-l="Type">Behaviour</td><td role="cell" data-l="Value">IMAP sign-in without MFA</td><td role="cell" data-l="Use it to">Alert on it, since addresses change but this habit lasts</td></tr>
 </tbody></table></div>
-<h2>Response, in order</h2>
+<h2 class="ic i-list">Response, in order</h2>
 <ol class="steps"><li><b>Block sign-in and end every session.</b> This stops the attacker while the rest is done.</li>
 <li><b>Remove the app's access and the unknown MFA device.</b> Do this before the account is reopened, or the attacker can return.</li>
 <li><b>Reset the password and set MFA up again.</b> Pass the new password on by phone, because the mailbox can't be trusted yet.</li>
@@ -76,11 +76,11 @@
 <li><b>Call finance and the supplier.</b> Check any bank detail changes or payments since 02:15, using a phone number already on file.</li>
 <li><b>Reset the other eight accounts if they share a weak password.</b> The spray failed this time, but those names are now on a list.</li>
 <li><b>Turn off older mail sign-in for everyone.</b> This closes the hole that was used. Check scanners and shared mailboxes first, because some depend on it.</li></ol>
-<h2>What I couldn't confirm</h2>
+<h2 class="ic i-ask">What I couldn't confirm</h2>
 <ul><li><b>What was read or sent.</b> These logs show sign-ins and settings, not messages. I would ask for mailbox activity logs, and assume the mail was read until they say otherwise.</li>
 <li><b>Why the browser sign-in at 02:24 skipped MFA.</b> IMAP explains the first sign-in but not this one. I would look for an exception in the MFA policy.</li>
 <li><b>How the password was known.</b> One correct guess in a spray suggests a common or reused password, but nothing here proves it.</li></ul>
 </main>
-<footer id="contact"><h2>Get in touch</h2><p>Email is the quickest way to reach me.</p>
-<p class="links"><a href="mailto:96srhc@gmail.com">96srhc@gmail.com</a><a href="https://www.linkedin.com/in/shc96">LinkedIn</a><a href="https://github.com/shubhamheerekar/">GitHub</a></p></footer>
+<footer id="contact"><h2 class="ic i-send">Get in touch</h2><p>Email is the quickest way to reach me.</p>
+<p class="links"><a class="ic i-mail" href="mailto:96srhc@gmail.com">96srhc@gmail.com</a><a class="ic i-linkedin" href="https://www.linkedin.com/in/shc96">LinkedIn</a><a class="ic i-github" href="https://github.com/shubhamheerekar/">GitHub</a></p></footer>
 </body></html>

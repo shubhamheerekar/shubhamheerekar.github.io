@@ -91,13 +91,24 @@ document.addEventListener('click', e => {
   e.preventDefault();
   fly(name, id || f.replace('.html', ''), () => {
     if (f !== file(location.pathname)) { try { sessionStorage.fx = '1'; } catch {} location.href = u.href; setTimeout(clear, 4000); return; }
-    clear(); if (id) history.pushState(null, '', '#' + id);
+    clear();
     const to = id && document.getElementById(id);
     if (to) to.scrollIntoView(); else scrollTo(0, 0);
     decode(to ? (to.tagName === 'H2' ? to : to.querySelector('h2')) : $('h1'));
   });
 });
-try { if (sessionStorage.fx) { delete sessionStorage.fx; decode((location.hash && $(location.hash)) || $('h1')); } } catch {}
+// The address never keeps a #section, so a copied link always opens at the top. Links inside the site still land on their section.
+let inside = document.referrer.startsWith(location.origin + '/');
+try { if (sessionStorage.fx) { delete sessionStorage.fx; inside = true; decode((location.hash && $(location.hash)) || $('h1')); } } catch {}
+const visit = (performance.getEntriesByType('navigation')[0] || {}).type;
+if (visit !== 'back_forward') {
+  const to = inside && visit !== 'reload' && location.hash && $(location.hash);
+  const place = () => { if (to) to.scrollIntoView(); else scrollTo(0, 0); };
+  history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  place();
+  addEventListener('load', () => { place(); setTimeout(() => { history.scrollRestoration = 'auto'; }, 300); });
+}
 
 // Cards lean towards the pointer.
 if (!still && matchMedia('(hover: hover)').matches) all('.card').forEach(c => {

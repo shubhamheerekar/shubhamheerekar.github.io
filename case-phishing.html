@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>Phishing triage with automation</title>
+<meta name="description" content="Practice phishing triage: scoring reported emails with a script, with indicators and response.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><a class="me" href="index.html">shubham@portfolio</a><nav aria-label="Main"><a href="index.html#cases">Case studies</a><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="index.html#contact">Contact</a></nav></header>
+<main>
+<h1 style="margin-top:56px">Which reported emails can a script handle?</h1>
+<p>Phishing triage with an automated first pass.</p>
+<p class="note"><b>Practice case.</b> The emails are made up and every domain is a reserved example. The script and its output are real. <a href="https://github.com/shubhamheerekar/security-case-studies/tree/main/phishing-triage">See the emails and code</a>.</p>
+<dl class="facts"><div><dt>Emails reported</dt><dd>3</dd></div><div><dt>Phishing</dt><dd><span class="bad">1 confirmed</span></dd></div><div><dt>Genuine</dt><dd><span class="go">1 closed</span></dd></div><div><dt>Needs a person</dt><dd><span class="warn">1 newsletter</span></dd></div></dl>
+<h2>Summary</h2>
+<p>Three emails were reported by the same person. My script scored one at 11 and suggested quarantine, closed a real invoice at 0, and passed a newsletter to an analyst at 2.</p>
+<p>The script only suggests actions. The newsletter shows why: it failed every sender check and still looks harmless.</p>
+<h2>What the script checks, and why</h2>
+<div class="scroll"><table class=""><thead><tr><th>Check</th><th>Points</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td>Sender looks like a trusted domain</td><td>4</td><td>A near copy of a supplier's name is rarely an accident</td></tr>
+<tr><td>Link text and real address differ</td><td>3</td><td>It hides where the click goes</td></tr>
+<tr><td>Replies go to another domain</td><td>2</td><td>The answer reaches someone other than the sender. Some mailing tools do this too</td></tr>
+<tr><td>Sender not proven by DMARC</td><td>1</td><td>Useful, but forwarding breaks it for honest senders</td></tr>
+<tr><td>Pressure or payment wording</td><td>1</td><td>Common in phishing, and in ordinary business email</td></tr>
+</tbody></table></div>
+<p>At 6 or more it suggests quarantine. From 2 to 5 it asks for a person. The points are my own judgement and would need tuning on a real mailbox.</p>
+<h2>The three emails</h2>
+<section class="check"><h3>Email 1: Overdue invoice, action needed today</h3>
+<p><b>Why I ran it.</b> It asks for new bank details under time pressure, which is how invoice fraud usually works.</p>
+<pre>1-overdue-invoice.eml: score 11
+  +4 paywe11.example looks like paywell.example
+  +2 replies go to mailbox.example
+  +1 sender not proven by DMARC
+  +3 link shows paywell.example but opens paywe11.example
+  +1 pressure or payment wording</pre>
+<p><b>What it told me.</b> <b class="bad">Phishing.</b> The sender swapped two letters l for two number 1s. It passed SPF, because the attacker owns the lookalike domain. A pass only says the domain is real, not that it is honest.</p></section>
+<section class="check"><h3>Email 2: Your December invoice</h3>
+<p><b>Why I ran it.</b> It claims to come from the same supplier, so it is a fair comparison.</p>
+<pre>2-real-invoice.eml: score 0</pre>
+<p><b>What it told me.</b> <b class="go">Genuine.</b> The real domain, all sender checks passed and the link goes where it says. I would thank the reporter, because people stop reporting when nobody answers.</p></section>
+<section class="check"><h3>Email 3: Rent rules, what changes today</h3>
+<p><b>Why I ran it.</b> It failed SPF, DKIM and DMARC, so a strict filter would call it an attack.</p>
+<pre>3-forwarded-newsletter.eml: score 2
+  +1 sender not proven by DMARC
+  +1 pressure or payment wording</pre>
+<p><b>What it told me.</b> <b class="warn">Probably a forwarded newsletter.</b> The sender, reply address and link all match, and it asks for nothing. Forwarding can break those checks. An analyst should confirm the person subscribed.</p></section>
+<h2>Indicators of compromise</h2>
+<div class="scroll"><table class=""><thead><tr><th>Type</th><th>Value</th><th>Use it to</th></tr></thead><tbody>
+<tr><td>Sender domain</td><td><code>paywe11.example</code></td><td>Block, and search all mail for it</td></tr>
+<tr><td>Reply address</td><td><code>payments.desk@mailbox.example</code></td><td>Search sent mail for anyone who replied</td></tr>
+<tr><td>Link</td><td><code>paywe11.example/login</code></td><td>Search web logs for anyone who clicked</td></tr>
+<tr><td>Subject</td><td>Overdue invoice, action needed today</td><td>Find other copies, but expect it to change</td></tr>
+</tbody></table></div>
+<h2>Response, in order</h2>
+<ol class="steps"><li><b>Quarantine every copy.</b> Other people may have the same email and not have reported it.</li>
+<li><b>Find who clicked or replied.</b> This decides whether it is one bad email or a compromised account.</li>
+<li><b>Reset anyone who entered a password.</b> End their sessions too, then follow the <a href="case-account-compromise.html">account compromise steps</a>.</li>
+<li><b>Block the domain and the reply address.</b> This comes after the search, so blocking doesn't hide who was affected.</li>
+<li><b>Warn finance and the real supplier by phone.</b> They can watch for changed bank details and tell other customers.</li></ol>
+<h2>What should stay manual</h2>
+<ul><li><b>Quarantine and blocking.</b> A wrong block on a real supplier can stop invoices, so a person approves both.</li>
+<li><b>A genuine supplier whose account was stolen.</b> Their email would come from the right domain and could score 0. Only a phone call about changed bank details would catch it.</li>
+<li><b>Attachments.</b> The script doesn't open or scan them.</li></ul>
+</main>
+<footer id="contact"><h2>Get in touch</h2><p>Email is the quickest way to reach me.</p>
+<p class="links"><a href="mailto:96srhc@gmail.com">96srhc@gmail.com</a><a href="https://www.linkedin.com/in/shc96">LinkedIn</a><a href="https://github.com/shubhamheerekar/">GitHub</a></p></footer>
+</body></html>

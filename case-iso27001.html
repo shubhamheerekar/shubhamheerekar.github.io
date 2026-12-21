@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>ISO 27001 gap assessment</title>
+<meta name="description" content="Practice ISO 27001:2022 gap assessment of 12 Annex A controls, ranked by risk.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><a class="me" href="index.html">shubham@portfolio</a><nav aria-label="Main"><a href="index.html#cases">Case studies</a><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="index.html#contact">Contact</a></nav></header>
+<main>
+<h1 style="margin-top:56px">Ten gaps, and which to fix first</h1>
+<p>ISO 27001:2022 gap assessment for a 40-person software company.</p>
+<p class="note"><b>Practice case.</b> The company and its evidence are made up. The control numbers come from the 2022 version of the standard. <a href="https://github.com/shubhamheerekar/security-case-studies/tree/main/iso27001-gap">See the data and ranking script</a>.</p>
+<dl class="facts"><div><dt>Controls reviewed</dt><dd>12 of 93</dd></div><div><dt>Met</dt><dd><span class="go">2</span></dd></div><div><dt>Partly met</dt><dd><span class="warn">6</span></dd></div><div><dt>Not met</dt><dd><span class="bad">4</span></dd></div></dl>
+<h2>Summary</h2>
+<p>The company has good habits, but few written rules and little proof. The two highest risks are both about sign-in: older mail access that skips MFA, and five people using admin accounts for everyday work.</p>
+<p>Both can be fixed within three weeks. I would do those before writing any new policy.</p>
+<h2>Scope and method</h2>
+<p>I chose 12 controls that affect how customer data is reached, watched and recovered. This is not a full audit. Certification also covers clauses 4 to 10, and a reason for including or leaving out each of the 93 controls.</p>
+<p>For each control I asked three things: is there a rule, does it happen, and can they prove it? Risk is likelihood times impact, each from 1 to 5.</p>
+<h2>Why I ran these checks</h2>
+<div class="scroll"><table class="wide"><thead><tr><th>What I asked for</th><th>Why</th><th>What I found</th></tr></thead><tbody>
+<tr><td>10 recent leavers, compared with active accounts</td><td>A leaver policy only matters if accounts really close</td><td>3 were still active</td></tr>
+<tr><td>The admin group, compared with job roles</td><td>Admin groups grow quietly, and each member is a bigger prize</td><td>5 members, all using those accounts daily</td></tr>
+<tr><td>Who to call in an incident, asked of 4 staff</td><td>A plan nobody knows is no plan</td><td>4 different answers</td></tr>
+<tr><td>Proof of the last restore</td><td>A backup is only useful if it comes back</td><td>A restore tested in October, so this one is met</td></tr>
+<tr><td>Oldest sign-in log available</td><td>You can't investigate what you no longer have</td><td>30 days. A slower attack could not be traced</td></tr>
+</tbody></table></div>
+<h2>Gaps, highest risk first</h2>
+<div class="scroll"><table class="wide"><thead><tr><th>Risk</th><th>Control</th><th>What I saw</th><th>Status</th><th>What to do</th><th>Owner</th><th>Weeks</th></tr></thead><tbody>
+<tr><td><b class="bad">20</b></td><td><code>A.5.17</code><br>Authentication information</td><td>MFA is on for staff, but older mail sign-in still skips it</td><td>Partial</td><td>Turn off older mail sign-in. Test shared mailboxes first</td><td>IT lead</td><td>2</td></tr>
+<tr><td><b class="bad">20</b></td><td><code>A.8.2</code><br>Privileged access rights</td><td>5 people use admin accounts for daily work</td><td>Gap</td><td>Give separate admin accounts and cut the group to 2</td><td>IT lead</td><td>3</td></tr>
+<tr><td><b class="bad">16</b></td><td><code>A.5.18</code><br>Access rights</td><td>3 of 10 sampled leavers still had active accounts</td><td>Partial</td><td>Disable accounts from the HR leaver form the same day</td><td>HR and IT</td><td>3</td></tr>
+<tr><td><b class="bad">16</b></td><td><code>A.8.16</code><br>Monitoring activities</td><td>Nobody is assigned to check alerts</td><td>Gap</td><td>Name an owner and a daily check</td><td>IT lead</td><td>3</td></tr>
+<tr><td><b class="warn">15</b></td><td><code>A.5.24</code><br>Incident management planning and preparation</td><td>No written plan, and staff name different contacts</td><td>Gap</td><td>Write a two-page plan and run one practice</td><td>IT lead</td><td>4</td></tr>
+<tr><td><b class="warn">12</b></td><td><code>A.8.8</code><br>Management of technical vulnerabilities</td><td>Monthly scans run, but fixes have no deadline</td><td>Partial</td><td>Set deadlines by priority and report what is overdue</td><td>IT lead</td><td>4</td></tr>
+<tr><td><b class="warn">12</b></td><td><code>A.8.15</code><br>Logging</td><td>Sign-in logs are kept for 30 days only</td><td>Partial</td><td>Keep sign-in and audit logs for 12 months</td><td>IT lead</td><td>6</td></tr>
+<tr><td><b class="warn">12</b></td><td><code>A.5.19</code><br>Information security in supplier relationships</td><td>No security questions asked of the 6 main suppliers</td><td>Gap</td><td>Send a short questionnaire, starting with the hosting supplier</td><td>Operations</td><td>8</td></tr>
+<tr><td><b class="">10</b></td><td><code>A.5.30</code><br>ICT readiness for business continuity</td><td>Recovery order agreed but never tested</td><td>Partial</td><td>Run a half-day recovery test</td><td>IT lead</td><td>10</td></tr>
+<tr><td><b class="">9</b></td><td><code>A.6.3</code><br>Awareness, education and training</td><td>22 of 40 staff finished this year's training</td><td>Partial</td><td>Assign to the other 18 and report monthly</td><td>HR</td><td>6</td></tr>
+</tbody></table></div>
+<p>Two controls were met: <code>A.5.15</code> access control, with a policy approved this year, and <code>A.8.13</code> information backup, with a tested restore.</p>
+<h2>Remediation plan</h2>
+<ol class="steps"><li><b>Weeks 1 to 3: close the open doors.</b> Older mail sign-in, admin accounts, leavers and a named person for alerts. Mostly settings and ownership, at little cost.</li>
+<li><b>Weeks 4 to 6: be ready to respond.</b> A two-page incident plan, fix deadlines, longer log retention and the missing training.</li>
+<li><b>Weeks 7 to 10: check what you depend on.</b> Supplier questions and a recovery test. These need other people's time, so book them in week 1.</li>
+<li><b>Then ask for the evidence again.</b> Repeat the leaver sample and the admin review. A fix counts once it has been working for a while and there is proof.</li></ol>
+<h2>Limits</h2>
+<ul><li>A sample of 10 leavers shows there is a problem, not how big it is. The fix should include checking every account.</li>
+<li>The risk scores are my judgement. The company's managers should agree them, because they own the risk.</li></ul>
+</main>
+<footer id="contact"><h2>Get in touch</h2><p>Email is the quickest way to reach me.</p>
+<p class="links"><a href="mailto:96srhc@gmail.com">96srhc@gmail.com</a><a href="https://www.linkedin.com/in/shc96">LinkedIn</a><a href="https://github.com/shubhamheerekar/">GitHub</a></p></footer>
+</body></html>

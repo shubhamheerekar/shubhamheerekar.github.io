@@ -2,7 +2,8 @@
 <html lang="en-GB"><head><meta charset="utf-8">
 <title>Phishing triage with automation</title>
 <meta name="description" content="Practice phishing triage: scoring reported emails with a script, with indicators and response.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08110d">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="style.css"><script src="fx.js" defer></script></head><body>
 <header class="top"><a class="me" href="index.html">shubham@portfolio</a><nav aria-label="Main"><a href="index.html#cases">Case studies</a><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="index.html#contact">Contact</a></nav></header>
@@ -15,12 +16,12 @@
 <p>Three emails were reported by the same person. My script scored one at 11 and suggested quarantine, closed a real invoice at 0, and passed a newsletter to an analyst at 2.</p>
 <p>The script only suggests actions. The newsletter shows why: it failed every sender check and still looks harmless.</p>
 <h2>What the script checks, and why</h2>
-<div class="scroll"><table class=""><thead><tr><th>Check</th><th>Points</th><th>Why it matters</th></tr></thead><tbody>
-<tr><td>Sender looks like a trusted domain</td><td>4</td><td>A near copy of a supplier's name is rarely an accident</td></tr>
-<tr><td>Link text and real address differ</td><td>3</td><td>It hides where the click goes</td></tr>
-<tr><td>Replies go to another domain</td><td>2</td><td>The answer reaches someone other than the sender. Some mailing tools do this too</td></tr>
-<tr><td>Sender not proven by DMARC</td><td>1</td><td>Useful, but forwarding breaks it for honest senders</td></tr>
-<tr><td>Pressure or payment wording</td><td>1</td><td>Common in phishing, and in ordinary business email</td></tr>
+<div class="scroll"><table role="table" class="stack"><thead><tr role="row"><th role="columnheader">Check</th><th role="columnheader">Points</th><th role="columnheader">Why it matters</th></tr></thead><tbody>
+<tr role="row"><td role="cell" data-l="Check">Sender looks like a trusted domain</td><td role="cell" data-l="Points">4</td><td role="cell" data-l="Why it matters">A near copy of a supplier's name is rarely an accident</td></tr>
+<tr role="row"><td role="cell" data-l="Check">Link text and real address differ</td><td role="cell" data-l="Points">3</td><td role="cell" data-l="Why it matters">It hides where the click goes</td></tr>
+<tr role="row"><td role="cell" data-l="Check">Replies go to another domain</td><td role="cell" data-l="Points">2</td><td role="cell" data-l="Why it matters">The answer reaches someone other than the sender. Some mailing tools do this too</td></tr>
+<tr role="row"><td role="cell" data-l="Check">Sender not proven by DMARC</td><td role="cell" data-l="Points">1</td><td role="cell" data-l="Why it matters">Useful, but forwarding breaks it for honest senders</td></tr>
+<tr role="row"><td role="cell" data-l="Check">Pressure or payment wording</td><td role="cell" data-l="Points">1</td><td role="cell" data-l="Why it matters">Common in phishing, and in ordinary business email</td></tr>
 </tbody></table></div>
 <p>At 6 or more it suggests quarantine. From 2 to 5 it asks for a person. The points are my own judgement and would need tuning on a real mailbox.</p>
 <h2>The three emails</h2>
@@ -44,11 +45,11 @@
   +1 pressure or payment wording</pre>
 <p><b>What it told me.</b> <b class="warn">Probably a forwarded newsletter.</b> The sender, reply address and link all match, and it asks for nothing. Forwarding can break those checks. An analyst should confirm the person subscribed.</p></section>
 <h2>Indicators of compromise</h2>
-<div class="scroll"><table class=""><thead><tr><th>Type</th><th>Value</th><th>Use it to</th></tr></thead><tbody>
-<tr><td>Sender domain</td><td><code>paywe11.example</code></td><td>Block, and search all mail for it</td></tr>
-<tr><td>Reply address</td><td><code>payments.desk@mailbox.example</code></td><td>Search sent mail for anyone who replied</td></tr>
-<tr><td>Link</td><td><code>paywe11.example/login</code></td><td>Search web logs for anyone who clicked</td></tr>
-<tr><td>Subject</td><td>Overdue invoice, action needed today</td><td>Find other copies, but expect it to change</td></tr>
+<div class="scroll"><table role="table" class="stack"><thead><tr role="row"><th role="columnheader">Type</th><th role="columnheader">Value</th><th role="columnheader">Use it to</th></tr></thead><tbody>
+<tr role="row"><td role="cell" data-l="Type">Sender domain</td><td role="cell" data-l="Value"><code>paywe11.example</code></td><td role="cell" data-l="Use it to">Block, and search all mail for it</td></tr>
+<tr role="row"><td role="cell" data-l="Type">Reply address</td><td role="cell" data-l="Value"><code>payments.desk@mailbox.example</code></td><td role="cell" data-l="Use it to">Search sent mail for anyone who replied</td></tr>
+<tr role="row"><td role="cell" data-l="Type">Link</td><td role="cell" data-l="Value"><code>paywe11.example/login</code></td><td role="cell" data-l="Use it to">Search web logs for anyone who clicked</td></tr>
+<tr role="row"><td role="cell" data-l="Type">Subject</td><td role="cell" data-l="Value">Overdue invoice, action needed today</td><td role="cell" data-l="Use it to">Find other copies, but expect it to change</td></tr>
 </tbody></table></div>
 <h2>Response, in order</h2>
 <ol class="steps"><li><b>Quarantine every copy.</b> Other people may have the same email and not have reported it.</li>

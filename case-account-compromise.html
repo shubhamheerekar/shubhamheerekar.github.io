@@ -2,7 +2,8 @@
 <html lang="en-GB"><head><meta charset="utf-8">
 <title>Account compromise investigation</title>
 <meta name="description" content="Practice investigation of a compromised finance account: checks, timeline, indicators and response.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08110d">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="style.css"><script src="fx.js" defer></script></head><body>
 <header class="top"><a class="me" href="index.html">shubham@portfolio</a><nav aria-label="Main"><a href="index.html#cases">Case studies</a><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="index.html#contact">Contact</a></nav></header>
@@ -19,33 +20,38 @@
 <h2>What I checked</h2>
 <section class="check"><h3>Are these sign-ins normal for this person?</h3>
 <p><b>Why I ran it.</b> A foreign address proves little by itself, because people travel and use VPNs. I compared it with the account's own past week.</p>
-<pre>ip             country  client      mfa  times  first_seen
-192.0.2.44     GB       browser     yes  5      2026-12-01 08:58
-192.0.2.61     GB       mobile app  yes  1      2026-12-04 08:55
-198.51.100.24  NL       IMAP        no   1      2026-12-08 02:15
-203.0.113.80   NL       browser     no   1      2026-12-08 02:24</pre>
+<div class="scroll"><table role="table" class="out stack"><thead><tr role="row"><th role="columnheader">ip</th><th role="columnheader">country</th><th role="columnheader">client</th><th role="columnheader">mfa</th><th role="columnheader">times</th><th role="columnheader">first_seen</th></tr></thead><tbody>
+<tr role="row"><td role="cell" data-l="ip">192.0.2.44</td><td role="cell" data-l="country">GB</td><td role="cell" data-l="client">browser</td><td role="cell" data-l="mfa">yes</td><td role="cell" data-l="times">5</td><td role="cell" data-l="first_seen">2026-12-01 08:58</td></tr>
+<tr role="row"><td role="cell" data-l="ip">192.0.2.61</td><td role="cell" data-l="country">GB</td><td role="cell" data-l="client">mobile app</td><td role="cell" data-l="mfa">yes</td><td role="cell" data-l="times">1</td><td role="cell" data-l="first_seen">2026-12-04 08:55</td></tr>
+<tr role="row"><td role="cell" data-l="ip">198.51.100.24</td><td role="cell" data-l="country">NL</td><td role="cell" data-l="client">IMAP</td><td role="cell" data-l="mfa">no</td><td role="cell" data-l="times">1</td><td role="cell" data-l="first_seen">2026-12-08 02:15</td></tr>
+<tr role="row"><td role="cell" data-l="ip">203.0.113.80</td><td role="cell" data-l="country">NL</td><td role="cell" data-l="client">browser</td><td role="cell" data-l="mfa">no</td><td role="cell" data-l="times">1</td><td role="cell" data-l="first_seen">2026-12-08 02:24</td></tr>
+</tbody></table></div>
 <p><b>What it told me.</b> Two sign-ins break every habit at once: new address, new country, 2am and no MFA. IMAP is an older way to read mail, and this person had never used it.</p></section>
 <section class="check"><h3>Who else did that address try?</h3>
 <p><b>Why I ran it.</b> If one account was hit, others may have been too. This decides whether I have one incident or several.</p>
-<pre>result   accounts  first             last
-failure  8         2026-12-08 02:10  2026-12-08 02:16
-success  1         2026-12-08 02:15  2026-12-08 02:15</pre>
+<div class="scroll"><table role="table" class="out stack"><thead><tr role="row"><th role="columnheader">result</th><th role="columnheader">accounts</th><th role="columnheader">first</th><th role="columnheader">last</th></tr></thead><tbody>
+<tr role="row"><td role="cell" data-l="result">failure</td><td role="cell" data-l="accounts">8</td><td role="cell" data-l="first">2026-12-08 02:10</td><td role="cell" data-l="last">2026-12-08 02:16</td></tr>
+<tr role="row"><td role="cell" data-l="result">success</td><td role="cell" data-l="accounts">1</td><td role="cell" data-l="first">2026-12-08 02:15</td><td role="cell" data-l="last">2026-12-08 02:15</td></tr>
+</tbody></table></div>
 <p><b>What it told me.</b> One try on each of nine accounts in six minutes is a password spray. It stays under a lockout limit because no account fails twice. Only m.hale was entered.</p></section>
 <section class="check"><h3>What did the attacker change?</h3>
 <p><b>Why I ran it.</b> Attackers often leave a way back in. I looked at account changes made from the two addresses that skipped MFA.</p>
-<pre>time   action             detail
-02:31  create inbox rule  Move mail containing invoice to RSS Feeds and mark as read
-02:40  grant app consent  Mail Sync Helper: Mail.Read offline_access
-02:47  add MFA method     Authenticator app on new device</pre>
+<div class="scroll"><table role="table" class="out stack"><thead><tr role="row"><th role="columnheader">time</th><th role="columnheader">action</th><th role="columnheader">detail</th></tr></thead><tbody>
+<tr role="row"><td role="cell" data-l="time">02:31</td><td role="cell" data-l="action">create inbox rule</td><td role="cell" data-l="detail">Move mail containing invoice to RSS Feeds and mark as read</td></tr>
+<tr role="row"><td role="cell" data-l="time">02:40</td><td role="cell" data-l="action">grant app consent</td><td role="cell" data-l="detail">Mail Sync Helper: Mail.Read offline_access</td></tr>
+<tr role="row"><td role="cell" data-l="time">02:47</td><td role="cell" data-l="action">add MFA method</td><td role="cell" data-l="detail">Authenticator app on new device</td></tr>
+</tbody></table></div>
 <p><b>What it told me.</b> This explains the missing invoice. It also suggests the motive: hide invoice emails, then step into a payment conversation. The stolen password, the app and the new device are three separate ways back in.</p></section>
 <section class="check"><h3>Was d.shah compromised as well?</h3>
 <p><b>Why I ran it.</b> d.shah was sprayed at 02:12, then changed their password at 09:15. That could be an attacker locking them out.</p>
-<pre>2026-12-08 02:12  d.shah  198.51.100.24  NL  IMAP     no   failure
-2026-12-08 09:06  d.shah  192.0.2.45     GB  browser  yes  success
-2026-12-08 09:15  d.shah  192.0.2.45     change password</pre>
+<div class="scroll"><table role="table" class="out stack"><thead><tr role="row"><th role="columnheader">time</th><th role="columnheader">user</th><th role="columnheader">ip</th><th role="columnheader">country</th><th role="columnheader">client</th><th role="columnheader">mfa</th><th role="columnheader">result</th></tr></thead><tbody>
+<tr role="row"><td role="cell" data-l="time">2026-12-08 02:12</td><td role="cell" data-l="user">d.shah</td><td role="cell" data-l="ip">198.51.100.24</td><td role="cell" data-l="country">NL</td><td role="cell" data-l="client">IMAP</td><td role="cell" data-l="mfa">no</td><td role="cell" data-l="result">failure</td></tr>
+<tr role="row"><td role="cell" data-l="time">2026-12-08 09:06</td><td role="cell" data-l="user">d.shah</td><td role="cell" data-l="ip">192.0.2.45</td><td role="cell" data-l="country">GB</td><td role="cell" data-l="client">browser</td><td role="cell" data-l="mfa">yes</td><td role="cell" data-l="result">success</td></tr>
+<tr role="row"><td role="cell" data-l="time">2026-12-08 09:15</td><td role="cell" data-l="user">d.shah</td><td role="cell" data-l="ip">192.0.2.45</td><td role="cell" data-l="country"></td><td role="cell" data-l="client"></td><td role="cell" data-l="mfa"></td><td role="cell" data-l="result">change password</td></tr>
+</tbody></table></div>
 <p><b>What it told me.</b> Probably not. The spray failed, and the change came from a UK sign-in with MFA nine minutes earlier. I would still phone d.shah to confirm, because the logs hold no earlier history for them.</p></section>
 <h2>Timeline, 8 December</h2>
-<div class="scroll"><table class=""><thead><tr><th>Time</th><th>What happened</th></tr></thead><tbody>
+<div class="scroll"><table class="time"><thead><tr><th>Time</th><th>What happened</th></tr></thead><tbody>
 <tr><td>02:10</td><td>Password spray begins from 198.51.100.24</td></tr>
 <tr><td>02:15</td><td><b class="bad">Sign-in to m.hale succeeds over IMAP, without MFA</b></td></tr>
 <tr><td>02:24</td><td>Browser sign-in from a second address, 203.0.113.80</td></tr>
@@ -55,12 +61,12 @@ success  1         2026-12-08 02:15  2026-12-08 02:15</pre>
 <tr><td>09:20</td><td>m.hale reports a missing email</td></tr>
 </tbody></table></div>
 <h2>Indicators of compromise</h2>
-<div class="scroll"><table class=""><thead><tr><th>Type</th><th>Value</th><th>Use it to</th></tr></thead><tbody>
-<tr><td>IP address</td><td><code>198.51.100.24</code></td><td>Search all sign-ins, then block</td></tr>
-<tr><td>IP address</td><td><code>203.0.113.80</code></td><td>Search all sign-ins and account changes, then block</td></tr>
-<tr><td>App name</td><td><code>Mail Sync Helper</code></td><td>Find every user who approved it</td></tr>
-<tr><td>Inbox rule</td><td><code>invoice</code> to <code>RSS Feeds</code></td><td>Search every mailbox for similar rules</td></tr>
-<tr><td>Behaviour</td><td>IMAP sign-in without MFA</td><td>Alert on it, since addresses change but this habit lasts</td></tr>
+<div class="scroll"><table role="table" class="stack"><thead><tr role="row"><th role="columnheader">Type</th><th role="columnheader">Value</th><th role="columnheader">Use it to</th></tr></thead><tbody>
+<tr role="row"><td role="cell" data-l="Type">IP address</td><td role="cell" data-l="Value"><code>198.51.100.24</code></td><td role="cell" data-l="Use it to">Search all sign-ins, then block</td></tr>
+<tr role="row"><td role="cell" data-l="Type">IP address</td><td role="cell" data-l="Value"><code>203.0.113.80</code></td><td role="cell" data-l="Use it to">Search all sign-ins and account changes, then block</td></tr>
+<tr role="row"><td role="cell" data-l="Type">App name</td><td role="cell" data-l="Value"><code>Mail Sync Helper</code></td><td role="cell" data-l="Use it to">Find every user who approved it</td></tr>
+<tr role="row"><td role="cell" data-l="Type">Inbox rule</td><td role="cell" data-l="Value"><code>invoice</code> to <code>RSS Feeds</code></td><td role="cell" data-l="Use it to">Search every mailbox for similar rules</td></tr>
+<tr role="row"><td role="cell" data-l="Type">Behaviour</td><td role="cell" data-l="Value">IMAP sign-in without MFA</td><td role="cell" data-l="Use it to">Alert on it, since addresses change but this habit lasts</td></tr>
 </tbody></table></div>
 <h2>Response, in order</h2>
 <ol class="steps"><li><b>Block sign-in and end every session.</b> This stops the attacker while the rest is done.</li>

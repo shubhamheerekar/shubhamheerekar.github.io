@@ -47,3 +47,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .pair tr{border-bottom:1px solid var(--line);padding:12px 0}.pair td{border:0;padding:2px 0}.pair td:first-child{color:var(--soft)}
 .pair,.pair tbody,.pair tr,.pair td{display:block}.pair thead{display:none}
 .steps,ul{padding-left:1.3em}h2{margin-top:52px}}
+.top .me,.top nav a{font-family:"Zen Dots",var(--mono);font-weight:400}
+.top .me{font-size:19px;color:var(--go)}.me i{font-style:normal;color:var(--warn);margin:0 1px}.me span{color:var(--ink)}
+.top nav a{font-size:14px;color:var(--soft);text-decoration:none;transition:color .15s}.top nav a:hover,.top nav a[aria-current]{color:var(--go);text-decoration:none}
+@media(max-width:700px){.top .me{font-size:18px}.top nav a{font-size:clamp(11.5px,3.05vw,14px)}}

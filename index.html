@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#08110d">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Fira+Code:wght@500;700&display=swap">
 <link rel="stylesheet" href="style.css?v=5"><script src="fx.js?v=3" defer></script><style>
-.lead{font-size:19px;line-height:1.5;font-weight:500}.log button{display:grid;grid-template-columns:4em 6em 2.5em minmax(0,1fr) 3em;gap:8px;width:100%;min-height:40px;align-items:center;padding:0 18px;border:0;border-left:4px solid transparent;background:none;color:var(--ink);font:14px var(--mono);text-align:left;cursor:pointer}
+.lead{font-size:19px;line-height:1.5;font-weight:500}.hero .loop{font-size:15px;margin:10px 0 18px;padding:12px 16px}.loop b{color:var(--go)}.go span{white-space:nowrap}@media(min-width:821px){.hero{align-items:start}.hero .term{margin-top:8px}}.log button{display:grid;grid-template-columns:4em 6em 2.5em minmax(0,1fr) 3em;gap:8px;width:100%;min-height:40px;align-items:center;padding:0 18px;border:0;border-left:4px solid transparent;background:none;color:var(--ink);font:14px var(--mono);text-align:left;cursor:pointer}
 .log button:hover{background:var(--line)}.log button:focus-visible{outline:2px solid var(--warn);outline-offset:-2px}.log button[aria-pressed=true]{border-color:var(--go);background:var(--line)}
 .term .say{font:15px/1.6 var(--mono);color:var(--ink);border:0;border-top:1px solid var(--line);min-height:124px;padding:14px 18px}
 .views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}.views div{border-top:1px solid var(--line);padding-block:18px}.views p{margin:6px 0}.job ul{margin:8px 0;padding-left:1.2em;max-width:70ch}.job li{margin:7px 0}
@@ -14,10 +14,12 @@
 <header class="top"><a class="me" href="index.html">shubham<i>@</i><span>portfolio</span></a><nav aria-label="Main"><a href="index.html#cases">Case studies</a><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="index.html#contact">Contact</a></nav></header>
 <main>
 <div class="hero"><div><h1>Shubham Raj Heerekar</h1>
-<p class="lead">I like the moment when the logs stop agreeing with the story.</p>
-<p>In a SOC, that meant SIEM queues, file hashes and processes with no business running. In PropTech, it meant hunting bugs on phones and tablets, and getting resident data into the right flat.</p>
-<p>Two different jobs, one habit: I keep asking why until the answer fits all the evidence.</p>
-<p class="go">Looking for a security or product support role, anywhere in the UK.</p>
+<p class="lead">I live for the one log line that ruins a perfectly good story.</p>
+<p class="go">Looking for a Cyber Security Analyst, Product Support or Business Analyst role, anywhere in the UK and in any market. Open to hybrid, <span>on-site</span> and remote.</p>
+<p>In a SOC, I put SIEM events in order, checked file hashes against threat intel, and asked why a process was running at all.</p>
+<p>In PropTech, I chased bugs across Android and iOS until they stopped being "random", and migrated resident data, where one off-by-one error puts a stranger in your flat.</p>
+<p>Two different jobs, one loop:</p>
+<pre class="loop"><b>while</b> (logs != story) ask("why?");</pre>
 <p class="links"><a href="#cases">Read a case study</a><a href="https://github.com/shubhamheerekar/">GitHub</a><a href="https://www.linkedin.com/in/shc96">LinkedIn</a></p></div>
 <div class="term log"><p>Which sign-in let the attacker in?</p>
 <button type="button" aria-pressed="false" data-k="f"><span>02:12</span><span>d.shah</span><span>NL</span><span>IMAP</span><span class="soft">fail</span></button>

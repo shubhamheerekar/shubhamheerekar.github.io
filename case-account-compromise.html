@@ -80,7 +80,7 @@ SigninLogs
     by IPAddress
 | where Failed &gt;= 5 and array_length(GotIn) &gt; 0
 | extend LegacyAuth = Clients has_any (&quot;IMAP4&quot;, &quot;POP3&quot;, &quot;Authenticated SMTP&quot;)</pre>
-<p>Five failures is low on purpose for a small company. A university or anyone behind a shared office address would need a higher number, or a list of their own addresses to leave out.</p>
+<p>Five failures is low on purpose, because this is a small company. A larger organisation, where many people share one office internet address, would need a higher number or a list of its own addresses to leave out.</p>
 <h2 class="ic i-list">Response, in order</h2>
 <ol class="steps"><li><b>Block sign-in and end every session.</b> This stops the attacker while the rest is done.</li>
 <li><b>Remove the app's access and the unknown MFA device.</b> Do this before the account is reopened, or the attacker can return.</li>

@@ -35,7 +35,7 @@ function size() {
 }
 const DEPTH = 14;
 function line(depth) {
-  const text = words[Math.random() * words.length | 0].toUpperCase();
+  const text = words[Math.random() * words.length | 0];
   return { text, show: [...text].map(ch => ch === ' ' || still ? ch : rnd(NOISE)), a: Math.random() * Math.PI * 2,
            r: 1.5 + Math.random() * 1.8, z: 1 + depth * DEPTH, hue: Math.random() < 0.12 ? (Math.random() < 0.5 ? AMBER : RED) : GREEN };
 }
@@ -66,7 +66,7 @@ function draw(now) {
     if (L.z < 0.35) Object.assign(L, line(1));
     const a = L.a + spin, k = f / L.z;
     const x = cx + Math.cos(a) * L.r * k, y = cy + Math.sin(a) * L.r * k * 0.8;
-    const px = Math.max(7, Math.min(W < 600 ? 18 : 26, 0.36 * k));
+    const px = Math.max(7, Math.min(W < 600 ? 22 : 32, 0.45 * k));
     if (x < -600 || x > W + 600 || y < -80 || y > H + 80) continue;
     // Far away it is noise; close up the real words come through, letter by letter.
     const clear = still ? 1 : Math.max(0, Math.min(1, (7 - L.z) / 5));
@@ -76,7 +76,7 @@ function draw(now) {
       if (Math.random() < clear * 0.25) L.show[i] = ch;
       else if (Math.random() < 0.12 * (1 - clear)) L.show[i] = rnd(NOISE);
     }
-    g.font = `700 ${px}px "Unbounded", "JetBrains Mono", sans-serif`;
+    g.font = `${px}px "Major Mono Display", "JetBrains Mono", monospace`;
     const half = g.measureText(L.text).width / 2;
     // Keep the middle quiet, so the name reads.
     const mid = x + half > W * 0.08 && x - half < W * 0.92 && Math.abs(y - H / 2) < Math.max(H * 0.17, 130) ? 0.08 : 1;
@@ -125,5 +125,5 @@ const start = () => {
   go.focus({ preventScroll: true });
   if (!still) { last = performance.now(); raf = requestAnimationFrame(draw); }
 };
-(document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 20px "Unbounded"'), document.fonts.load('900 20px "Unbounded"')]).catch(() => {}) : Promise.resolve()).then(start);
+(document.fonts && document.fonts.load ? document.fonts.load('20px "Major Mono Display"').catch(() => {}) : Promise.resolve()).then(start);
 })();

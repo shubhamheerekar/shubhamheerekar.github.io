@@ -4,8 +4,8 @@
 <meta name="description" content="Shubham Raj Heerekar, security and product support analyst. Case studies, code, and a log puzzle to try.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#08110d">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Fira+Code:wght@500;700&family=Unbounded:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=5"><link rel="stylesheet" href="icons.css"><script src="fx.js?v=3" defer></script><script src="intro.js?v=2" defer></script><style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Fira+Code:wght@500;700&family=Major+Mono+Display&display=swap">
+<link rel="stylesheet" href="style.css?v=5"><link rel="stylesheet" href="icons.css"><script src="fx.js?v=3" defer></script><script src="intro.js?v=3" defer></script><style>
 .lead{font-size:19px;line-height:1.5;font-weight:500}.hero .loop{font-size:15px;margin:10px 0 18px;padding:12px 16px}.loop b{color:var(--go)}.go span{white-space:nowrap}@media(min-width:821px){.hero{align-items:start}.hero .term{margin-top:8px}}.log button{display:grid;grid-template-columns:4em 6em 2.5em minmax(0,1fr) 3em;gap:8px;width:100%;min-height:40px;align-items:center;padding:0 18px;border:0;border-left:4px solid transparent;background:none;color:var(--ink);font:14px var(--mono);text-align:left;cursor:pointer}
 .log button:hover{background:var(--line)}.log button:focus-visible{outline:2px solid var(--warn);outline-offset:-2px}.log button[aria-pressed=true]{border-color:var(--go);background:var(--line)}
 .term .say{font:15px/1.6 var(--mono);color:var(--ink);border:0;border-top:1px solid var(--line);min-height:124px;padding:14px 18px}
@@ -15,9 +15,9 @@
 html.intro #intro{display:grid;place-items:center;position:fixed;inset:0;z-index:1000;background:#08110d;color:#e2ece6;text-align:center;overflow:hidden;touch-action:none}
 #intro canvas{position:absolute;inset:0;cursor:grab}#intro canvas:active{cursor:grabbing}
 #intro .mid{position:relative;padding:28px 20px;pointer-events:none;max-width:100%}#intro .mid::before{content:"";position:absolute;inset:-40% -25%;z-index:-1;background:radial-gradient(closest-side,rgba(8,17,13,.92),rgba(8,17,13,.6) 60%,transparent)}
-#intro h1{text-transform:uppercase;letter-spacing:-.01em;font:900 clamp(28px,6.4vw,84px)/1.02 "Unbounded","JetBrains Mono",sans-serif;margin:0;color:#e2ece6;text-shadow:0 0 18px rgba(61,220,132,.45);overflow-wrap:anywhere}
-#intro .sub{text-transform:uppercase;max-width:none;margin-left:auto!important;margin-right:auto!important;font:400 clamp(11px,1.6vw,16px)/1.7 "Unbounded","JetBrains Mono",sans-serif;color:#3ddc84;margin:18px 0 30px;letter-spacing:.04em}
-#intro .sub span{white-space:nowrap;display:inline-block}#intro .sub i{font-style:normal;opacity:.6}@media(max-width:600px){#intro .sub span{display:block}#intro .sub i{display:none}}#intro .go{pointer-events:auto;text-transform:uppercase;letter-spacing:.08em;font:700 15px "Unbounded","JetBrains Mono",sans-serif;color:#08110d;background:#3ddc84;border:0;min-height:48px;padding:0 28px;cursor:pointer;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s,box-shadow .2s}
+#intro h1{font:400 clamp(30px,7.5vw,88px)/1.05 "Major Mono Display","JetBrains Mono",monospace;margin:0;color:#e2ece6;text-shadow:0 0 18px rgba(61,220,132,.45);overflow-wrap:anywhere}
+#intro .sub{text-transform:lowercase;max-width:none;margin-left:auto!important;margin-right:auto!important;font:400 clamp(12px,1.7vw,17px)/1.7 "Major Mono Display","JetBrains Mono",monospace;color:#3ddc84;margin:18px 0 30px;letter-spacing:.04em}
+#intro .sub span{white-space:nowrap;display:inline-block}#intro .sub i{font-style:normal;opacity:.6}@media(max-width:600px){#intro .sub span{display:block}#intro .sub i{display:none}}#intro .go{pointer-events:auto;font:400 18px "Major Mono Display","JetBrains Mono",monospace;color:#08110d;background:#3ddc84;border:0;min-height:48px;padding:0 28px;cursor:pointer;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s,box-shadow .2s}
 #intro .go.on{opacity:1;transform:none}#intro .go:hover,#intro .go:focus-visible{box-shadow:0 0 0 3px #08110d,0 0 0 5px #3ddc84,0 0 30px rgba(61,220,132,.6);outline:0}
 #intro .skip{position:absolute;right:18px;bottom:calc(14px + env(safe-area-inset-bottom));font:13px "JetBrains Mono",monospace;color:#a3b8ac;background:none;border:0;min-height:44px;cursor:pointer;text-decoration:underline}
 #intro .hint{position:absolute;left:18px;bottom:calc(14px + env(safe-area-inset-bottom));font:13px "JetBrains Mono",monospace;color:#a3b8ac;margin:0;line-height:44px}
@@ -25,7 +25,7 @@ html.intro #intro{display:grid;place-items:center;position:fixed;inset:0;z-index
 #intro.out{transition:opacity .45s;opacity:0}
 @media(max-width:600px){#intro .hint{display:none}}
 </style></head><body><div id="intro" role="dialog" aria-label="Intro"><canvas aria-hidden="true"></canvas>
-<div class="mid"><h1 data-text="Shubham Raj Heerekar">Shubham Raj Heerekar</h1>
+<div class="mid"><h1 data-text="shubham raj heerekar">shubham raj heerekar</h1>
 <p class="sub"><span data-text="Cyber Security Analyst">Cyber Security Analyst</span><i> | </i><span data-text="Information Security Engineer">Information Security Engineer</span><i> | </i><span data-text="Product Analyst">Product Analyst</span></p>
 <button type="button" class="go">enter</button></div>
 <p class="hint">drag to turn · scroll to speed up</p><button type="button" class="skip">Skip intro</button></div>

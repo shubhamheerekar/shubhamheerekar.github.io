@@ -68,6 +68,19 @@
 <tr role="row"><td role="cell" data-l="Type">Inbox rule</td><td role="cell" data-l="Value"><code>invoice</code> to <code>RSS Feeds</code></td><td role="cell" data-l="Use it to">Search every mailbox for similar rules</td></tr>
 <tr role="row"><td role="cell" data-l="Type">Behaviour</td><td role="cell" data-l="Value">IMAP sign-in without MFA</td><td role="cell" data-l="Use it to">Alert on it, since addresses change but this habit lasts</td></tr>
 </tbody></table></div>
+<h2 class="ic i-search">Catching it next time</h2>
+<p>The same pattern as a Microsoft Sentinel query on Entra ID sign-in logs. It looks for one address failing on several accounts and then getting into one. On these logs it would return 198.51.100.24, with eight failures and m.hale let in over IMAP.</p>
+<pre>// Sentinel: one address sprays many accounts and gets into at least one.
+// Legacy mail clients (IMAP, POP, SMTP) are flagged because they skip MFA.
+SigninLogs
+| where TimeGenerated &gt; ago(1h)
+| summarize Failed = dcountif(UserPrincipalName, ResultType == &quot;50126&quot;),
+            GotIn = make_set_if(UserPrincipalName, ResultType == &quot;0&quot;, 20),
+            Clients = make_set(ClientAppUsed, 5)
+    by IPAddress
+| where Failed &gt;= 5 and array_length(GotIn) &gt; 0
+| extend LegacyAuth = Clients has_any (&quot;IMAP4&quot;, &quot;POP3&quot;, &quot;Authenticated SMTP&quot;)</pre>
+<p>Five failures is low on purpose for a small company. A university or anyone behind a shared office address would need a higher number, or a list of their own addresses to leave out.</p>
 <h2 class="ic i-list">Response, in order</h2>
 <ol class="steps"><li><b>Block sign-in and end every session.</b> This stops the attacker while the rest is done.</li>
 <li><b>Remove the app's access and the unknown MFA device.</b> Do this before the account is reopened, or the attacker can return.</li>
